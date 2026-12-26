@@ -15,14 +15,19 @@ test_that("`step_pd_degree()` accepts base R classes", {
 test_that("`prep()` requires at least one variable", {
   rec <- recipe(~ ., data = dat) |> 
     step_pd_degree()
-  expect_error(prep(rec, training = dat), "name")
+  expect_snapshot(
+    error = TRUE,
+    prep(rec, training = dat)
+  )
 })
 
 test_that("`prep()` checks names", {
   dat2 <- transform(dat, df_0 = 0, mat_0 = 0)
   rec2 <- recipe(~ ., data = dat2) |> 
     step_pd_degree(df, mat)
-  expect_message(prep(rec2, training = dat2), "[Nn]ew names")
+  expect_snapshot(
+    prep(rec2, training = dat2)
+  )
 })
 
 test_that("no parameters are `tunable()`", {

@@ -66,7 +66,10 @@ test_that("`prep()` checks for list columns", {
   dat2 <- transform(dat, img = 0)
   rec2 <- recipe(~ ., data = dat2) |> 
     step_pd_raster(img)
-  expect_error(prep(rec2, training = dat2), "list-columns")
+  expect_snapshot(
+    error = TRUE,
+    prep(rec2, training = dat2)
+  )
 })
 
 test_that("`tunable()` return standard names", {
